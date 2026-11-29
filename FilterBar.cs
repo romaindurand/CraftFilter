@@ -105,7 +105,7 @@ namespace CraftFilter
             clear.navigation = new Navigation { mode = Navigation.Mode.None };
             clear.onClick.AddListener(() => input.text = string.Empty);
 
-            presets = new PresetMenu(header, fontSource, fieldBackground, isFrench, onPresetChanged);
+            presets = new PresetMenu(header, fontSource, fieldBackground, scroll, isFrench, onPresetChanged);
             frame.offsetMax -= new Vector2(0f, ReservedHeight);
             header.gameObject.SetActive(true);
         }

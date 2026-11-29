@@ -20,6 +20,7 @@ namespace CraftFilter
             private readonly RectTransform control;
             private readonly TMP_Text caption;
             private readonly TMP_Text fontSource;
+            private readonly ScrollRect recipeScroll;
             private readonly Action<string> onChanged;
             private readonly string allRecipes;
             private readonly string back;
@@ -29,9 +30,11 @@ namespace CraftFilter
             private RectTransform overlay;
             private RectTransform page;
 
-            public PresetMenu(RectTransform header, TMP_Text fontSource, Image background, bool isFrench, Action<string> onChanged)
+            public PresetMenu(RectTransform header, TMP_Text fontSource, Image background, ScrollRect recipeScroll,
+                bool isFrench, Action<string> onChanged)
             {
                 this.fontSource = fontSource;
+                this.recipeScroll = recipeScroll;
                 this.onChanged = onChanged;
                 allRecipes = isFrench ? "Toutes les recettes" : "All recipes";
                 back = isFrench ? "Retour" : "Back";
@@ -193,7 +196,7 @@ namespace CraftFilter
                 scroll.horizontal = false;
                 scroll.vertical = canScroll;
                 scroll.movementType = ScrollRect.MovementType.Clamped;
-                scroll.scrollSensitivity = RowHeight;
+                scroll.scrollSensitivity = recipeScroll.scrollSensitivity;
 
                 if (canScroll)
                 {
