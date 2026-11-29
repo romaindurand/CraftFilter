@@ -6,5 +6,7 @@
 
   <ItemGroup>
     <Compile Include="../RecipeSearch.cs" Link="RecipeSearch.cs" />
+    <Compile Include="../FoodPresets.cs" Link="FoodPresets.cs" />
+    <Compile Include="../RecipeProgression.cs" Link="RecipeProgression.cs" />
   </ItemGroup>
 </Project>

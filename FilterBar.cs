@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using GUIFramework;
 using TMPro;
 using UnityEngine;
@@ -6,7 +7,7 @@ using UnityEngine.UI;
 
 namespace CraftFilter
 {
-    internal sealed class FilterBar
+    internal sealed partial class FilterBar
     {
         private const float Height = 28f;
         private const float Gap = 4f;
@@ -17,10 +18,12 @@ namespace CraftFilter
         private readonly RectTransform frame;
         private readonly RectTransform header;
         private readonly TMP_InputField input;
+        private readonly PresetMenu presets;
 
         public bool IsFocused => input && input.isActiveAndEnabled && input.isFocused;
+        public float PresetReservedHeight { get; private set; }
 
-        public static FilterBar Create(InventoryGui gui, Action<string> onChanged)
+        public static FilterBar Create(InventoryGui gui, Action<string> onTextChanged, Action<string> onPresetChanged)
         {
             if (!gui.m_recipeEnsureVisible)
             {
@@ -33,10 +36,10 @@ namespace CraftFilter
                 return null;
             }
 
-            return new FilterBar(gui, scroll, frame, onChanged);
+            return new FilterBar(gui, scroll, frame, onTextChanged, onPresetChanged);
         }
 
-        private FilterBar(InventoryGui gui, ScrollRect scroll, RectTransform frame, Action<string> onChanged)
+        private FilterBar(InventoryGui gui, ScrollRect scroll, RectTransform frame, Action<string> onTextChanged, Action<string> onPresetChanged)
         {
             this.scroll = scroll;
             this.frame = frame;
@@ -68,7 +71,8 @@ namespace CraftFilter
             Inset(textViewport, 9f, 1f, ClearWidth + 2f, 1f);
             textViewport.gameObject.AddComponent<RectMask2D>();
             var placeholder = CreateText("Placeholder", textViewport, fontSource, TextAlignmentOptions.MidlineLeft);
-            placeholder.text = Localization.instance.GetSelectedLanguage() == "French" ? "Filtrer" : "Filter";
+            bool isFrench = Localization.instance.GetSelectedLanguage() == "French";
+            placeholder.text = isFrench ? "Filtrer" : "Filter";
             placeholder.color = new Color32(185, 177, 162, 255);
             var text = CreateText("Text", textViewport, fontSource, TextAlignmentOptions.MidlineLeft);
             text.color = new Color32(241, 232, 215, 255);
@@ -81,18 +85,18 @@ namespace CraftFilter
             input.lineType = TMP_InputField.LineType.SingleLine;
             input.richText = false;
             input.navigation = new Navigation { mode = Navigation.Mode.None };
-            input.onValueChanged.AddListener(onChanged.Invoke);
+            input.onValueChanged.AddListener(onTextChanged.Invoke);
 
             var clearRect = CreateRect("Clear", fieldRect);
             clearRect.anchorMin = new Vector2(1f, 0f);
             clearRect.anchorMax = Vector2.one;
             clearRect.offsetMin = new Vector2(-ClearWidth, 0f);
             clearRect.offsetMax = Vector2.zero;
-            var clearLabel = CreateText("Label", clearRect, fontSource, TextAlignmentOptions.Center);
-            clearLabel.text = "X";
-            clearLabel.raycastTarget = true;
+            var clearIcon = clearRect.gameObject.AddComponent<ControlIcon>();
+            clearIcon.SetShape(IconShape.Close);
+            clearIcon.raycastTarget = true;
             var clear = clearRect.gameObject.AddComponent<Button>();
-            clear.targetGraphic = clearLabel;
+            clear.targetGraphic = clearIcon;
             var clearColors = clear.colors;
             clearColors.normalColor = new Color32(185, 177, 162, 255);
             clearColors.highlightedColor = new Color32(255, 195, 99, 255);
@@ -101,8 +105,25 @@ namespace CraftFilter
             clear.navigation = new Navigation { mode = Navigation.Mode.None };
             clear.onClick.AddListener(() => input.text = string.Empty);
 
+            presets = new PresetMenu(header, fontSource, fieldBackground, isFrench, onPresetChanged);
             frame.offsetMax -= new Vector2(0f, ReservedHeight);
             header.gameObject.SetActive(true);
+        }
+
+        public void SetPresets(IReadOnlyList<PresetOption> options, string selectedId)
+        {
+            if (!header || !frame)
+            {
+                return;
+            }
+
+            presets.SetOptions(options, selectedId);
+            float height = options.Count == 0 ? 0f : PresetMenu.RowHeight + Gap;
+            if (height != PresetReservedHeight)
+            {
+                frame.offsetMax -= new Vector2(0f, height - PresetReservedHeight);
+                PresetReservedHeight = height;
+            }
         }
 
         public void ResetScroll()
@@ -113,6 +134,7 @@ namespace CraftFilter
 
         public void Reset()
         {
+            presets.Close();
             if (!input)
             {
                 return;
@@ -126,12 +148,13 @@ namespace CraftFilter
         {
             if (header)
             {
+                header.gameObject.SetActive(false);
                 UnityEngine.Object.Destroy(header.gameObject);
             }
 
             if (frame)
             {
-                frame.offsetMax += new Vector2(0f, ReservedHeight);
+                frame.offsetMax += new Vector2(0f, ReservedHeight + PresetReservedHeight);
             }
         }
 
