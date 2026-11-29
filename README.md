@@ -2,6 +2,20 @@
 
 CraftFilter adds a search field above Valheim's recipe list. Type part of a recipe name in the crafting or upgrade tab to narrow the list. At supported crafting stations, use the preset menu to filter by equipment type, damage type, food effect, or biome.
 
+## Screenshots
+
+**Combine search and presets.** Searching for `bo` with the Black Forest preset narrows the list to two recipes.
+
+![Black Forest preset and a search for bo showing Bone Tower Shield and Finewood Bow](https://raw.githubusercontent.com/romaindurand/CraftFilter/main/docs/screenshots/recipe-search.png)
+
+**Choose a preset.** The menu groups presets by categories such as damage type and biome.
+
+![Preset menu showing Weapons, Damage types, Armor, Other types, and Biomes](https://raw.githubusercontent.com/romaindurand/CraftFilter/main/docs/screenshots/preset-menu.png)
+
+**Browse brewing recipes.** The search field and preset menu are available at the Mead Ketill.
+
+![Mead Ketill with the filter controls above its mead recipes](https://raw.githubusercontent.com/romaindurand/CraftFilter/main/docs/screenshots/mead-ketill.png)
+
 ## Installation
 
 Install CraftFilter in your Valheim mod manager and launch the modded game. To install manually, install BepInExPack Valheim first and place `CraftFilter.dll` in `BepInEx/plugins/CraftFilter/`. CraftFilter runs on the client.

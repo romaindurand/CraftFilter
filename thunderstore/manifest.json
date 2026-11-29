@@ -1,6 +1,6 @@
 {
   "name": "CraftFilter",
-  "version_number": "1.1.3",
+  "version_number": "1.1.4",
   "website_url": "https://github.com/romaindurand/CraftFilter",
   "description": "Search Valheim's crafting and upgrade lists by recipe name and use presets for item types, food effects, and biomes.",
   "dependencies": ["denikson-BepInExPack_Valheim-5.4.2360"]
