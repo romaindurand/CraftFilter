@@ -9,7 +9,7 @@ namespace CraftFilter
     [BepInPlugin(Guid, "CraftFilter", Version)]
     public sealed class Plugin : BaseUnityPlugin
     {
-        private const string Guid = "fr.romain.valheim.craftfilter";
+        private const string Guid = "fr.romaindurand.craftfilter";
         private const string Version = "1.1.2";
 
         private static Plugin instance;
