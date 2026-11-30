@@ -1,0 +1,10 @@
+[package]
+namespace = "romaindurand"
+name = "CraftFilter"
+
+[publish]
+repository = "https://thunderstore.io"
+communities = ["valheim"]
+
+[publish.categories]
+valheim = ["mods", "tweaks", "misc", "tools", "crafting", "client-side", "utility", "building"]
