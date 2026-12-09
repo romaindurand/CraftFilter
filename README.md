@@ -20,6 +20,20 @@ CraftFilter adds a search field above Valheim's recipe list. Type part of a reci
 
 Install CraftFilter in your Valheim mod manager and launch the modded game. To install manually, install BepInExPack Valheim first and place `CraftFilter.dll` in `BepInEx/plugins/CraftFilter/`. CraftFilter runs on the client.
 
+## Changelog
+
+### 1.1.3 (2026-11-29)
+
+- Matched the mouse wheel scrolling speed of the preset menus to the recipe list.
+
+### 1.1.2 (2026-11-29)
+
+- Added presets for equipment type, damage type, food effect, and biome at supported stations. You can combine a preset with a name search.
+
+### 1.0.1 (2026-11-29)
+
+- Added recipe name search to the Craft and Upgrade tabs, including handcrafting.
+
 ## Building a package
 
 With the .NET 10 SDK and Python 3 installed, set `VALHEIM_DIR` to the game folder and `BEPINEX_DIR` to the BepInEx folder. Run `make package` to build, run the tests, and create a checked ZIP under `dist/`.

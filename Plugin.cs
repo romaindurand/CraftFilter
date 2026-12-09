@@ -10,7 +10,7 @@ namespace CraftFilter
     public sealed class Plugin : BaseUnityPlugin
     {
         private const string Guid = "fr.romaindurand.craftfilter";
-        private const string Version = "1.1.4";
+        private const string Version = "1.1.5";
 
         private static Plugin instance;
         private Harmony harmony;
